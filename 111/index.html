@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XX管道公司 - 给排水设计需求登记</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; background-color: #f5f5f5; padding: 20px; color: #333; }
+        .container { max-width: 500px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 22px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; }
+        input[type="text"], input[type="tel"], input[type="number"], select, textarea { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+            font-family: inherit;
+        }
+        button { 
+            background-color: #3498db; 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover { background-color: #2980b9; }
+        .required:after { content: " *"; color: red; }
+        .tip { font-size: 14px; color: #666; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>给排水设计需求信息登记</h1>
+        <form name="pipe-service-form" method="POST" data-netlify="true" action="/success.html">
+            <!-- 隐藏字段用于识别表单来源 -->
+            <input type="hidden" name="form-type" value="pipe-design-lead" />
+
+            <div class="form-group">
+                <label for="name" class="required">您的姓名</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone" class="required">手机号码</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" placeholder="请输入11位手机号" required>
+                <p class="tip">用于我们的设计师与您联系</p>
+            </div>
+
+            <div class="form-group">
+                <label for="building" class="required">楼栋号</label>
+                <input type="text" id="building" name="building" placeholder="例如：3号楼" required>
+            </div>
+
+            <div class="form-group">
+                <label for="room" class="required">房间号</label>
+                <input type="text" id="room" name="room" placeholder="例如：1102" required>
+            </div>
+
+            <div class="form-group">
+                <label for="service-type">感兴趣的服务类型</label>
+                <select id="service-type" name="service-type">
+                    <option value="">请选择</option>
+                    <option value="new">新房给排水设计</option>
+                    <option value="renovation">旧房管道改造</option>
+                    <option value="consult">咨询服务</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">备注信息</label>
+                <textarea id="message" name="message" rows="3" placeholder="您可以在此描述大致需求或备注特殊要求"></textarea>
+            </div>
+
+            <div data-netlify-recaptcha="true"></div> 
+
+            <button type="submit">提交需求信息</button>
+        </form>
+    </div>
+</body>
+</html>
